@@ -1,0 +1,12 @@
+:root{--bg:#160b4a;--panel:#26167a;--gold:#ffd21f;--red:#e5383b;--blue:#2f7bff}
+*{box-sizing:border-box}body{margin:0;font:500 1rem 'Baloo 2',system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 50% 0,#4a2bc4,var(--bg) 60%) fixed var(--bg)}
+header{text-align:center;padding:12px}h1{margin:0;font-size:2.6rem;color:var(--gold);text-shadow:0 4px var(--red)}header p{margin:0}
+main{max-width:720px;margin:auto;padding:12px}
+#stage{background:var(--panel);border:3px solid var(--gold);border-radius:18px;padding:16px}
+button,input,select,textarea{font:inherit;border-radius:10px;border:2px solid #fff5;padding:8px 12px;max-width:100%}
+button{background:var(--blue);color:#fff;cursor:pointer;margin:4px}button:focus-visible{outline:3px solid var(--gold)}
+textarea{width:100%;min-height:90px}label{display:block;margin:8px 0}
+.lane{display:grid;grid-template-columns:90px repeat(5,1fr);gap:3px;margin:3px 0;align-items:center}
+.lane b{overflow:hidden;white-space:nowrap}.step{height:22px;background:#fff2;border-radius:4px}.step:last-child{border:2px solid var(--gold)}
+.on{background:var(--red)}.step.on:last-child{background:var(--gold)}
+#time{font-size:2rem;color:var(--gold)}#log{font-size:.9rem;opacity:.85}
