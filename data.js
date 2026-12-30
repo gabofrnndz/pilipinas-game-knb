@@ -1,5 +1,5 @@
 // Category|Question|Answer|Wrong choice
-const QUESTIONS=`History|National hero who wrote Noli Me Tangere|Rizal|Mabini
+const QUESTIONS=`History|National hero who wrote Noli Me Tangere|Rizal/Jose Rizal|Mabini
 History|Founder of the Katipunan|Bonifacio|Aguinaldo
 History|First president of the Philippines|Aguinaldo|Quezon
 History|Island where Lapulapu defeated Magellan|Mactan|Limasawa
@@ -11,8 +11,8 @@ Science|Planet known as the Red Planet|Mars|Venus
 Science|Gas that plants absorb from the air|Carbon dioxide|Oxygen
 Science|Organ that pumps blood|Heart|Liver
 Science|Chemical symbol Au stands for|Gold|Silver
-Math|Number of sides of a hexagon|Six|Eight
-Math|Seven times eight|Fifty six|Fifty four
+Math|Number of sides of a hexagon|Six/6|Eight
+Math|Seven times eight|Fifty-six/56|Fifty four
 Math|A triangle with all sides equal|Equilateral|Isosceles
 Language|Filipino word for butterfly|Paruparo|Tutubi
 Language|Word with the opposite meaning|Antonym|Synonym
@@ -44,14 +44,19 @@ Math|Degrees in a right angle|90|180
 Math|Next prime number after 7|11|9
 Language|Filipino term for library|Silid-aklatan|Silid-aralan
 Language|Word with the same meaning|Synonym|Antonym
-Sports|Players per basketball team on the court|Five|Six
+Sports|Players per basketball team on the court|Five/5|Six
 Sports|First Filipino Olympic gold medalist|Hidilyn Diaz|Nesthy Petecio
 Arts|Writer of Florante at Laura|Balagtas|Rizal
 Arts|Composer of the Philippine national anthem|Julian Felipe|Nicanor Abelardo
 Nature|National tree of the Philippines|Narra|Molave
 Nature|Largest living fish|Whale shark|Great white shark
 Food|Main ingredient of tofu|Soybeans|Mung beans
-Technology|The last W in WWW stands for|Web|Window`;
+Technology|The last W in WWW stands for|Web|Window
+Symbols|Symbol used to mean percent|%|&
+Symbols|Symbol found in every email address|@|#
+Symbols|Operator that means multiply in most programming languages|*|^
+Pop Culture|Mars Ravelo heroine who swallows a magic stone|Darna|Dyesebel
+Pop Culture|Mars Ravelo mermaid character|Dyesebel|Darna`;
 const LISTS={
 Animals:"ant,bear,cat,carabao,cow,dog,duck,deer,eagle,elephant,frog,fox,goat,giraffe,horse,iguana,jaguar,kangaroo,lion,lizard,monkey,mouse,owl,ox,pig,python,rabbit,rat,snake,shark,tiger,tarsier,turtle,whale,wolf,zebra",
 Fruits:"apple,atis,avocado,banana,buko,cherry,chico,coconut,durian,date,grape,guava,guyabano,jackfruit,kiwi,lanzones,lemon,lychee,mango,melon,mangosteen,orange,papaya,pineapple,pomelo,pear,rambutan,santol,strawberry,star apple,watermelon",
