@@ -10,3 +10,10 @@ textarea{width:100%;min-height:90px}label{display:block;margin:8px 0}
 .lane b{overflow:hidden;white-space:nowrap}.step{height:22px;background:#fff2;border-radius:4px}.step:last-child{border:2px solid var(--gold)}
 .on{background:var(--red)}.step.on:last-child{background:var(--gold)}
 #time{font-size:2rem;color:var(--gold)}#log{font-size:.9rem;opacity:.85}
+.marks{display:flex;justify-content:space-between;color:var(--gold);font-style:normal}
+.lane{display:block;margin:8px 0}.run{position:relative;height:34px;background:linear-gradient(90deg,#ffffff14 50%,#ffffff26 50%) 0/42% 100%;border-right:14px solid var(--gold);border-radius:6px}
+.run span{position:absolute;left:0;top:2px;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--red);border:2px solid #fff;transition:left .7s cubic-bezier(.3,1.5,.5,1)}
+.run span.won{background:var(--gold);color:#000}
+.chip{display:inline-block;margin:3px;padding:3px 10px;border:2px solid #fff5;border-radius:20px}.chip.in{background:var(--gold);color:#000}
+.yes{animation:y .7s}.no{animation:n .7s}@keyframes y{30%{box-shadow:0 0 30px #3f6}}@keyframes n{30%{box-shadow:0 0 30px #f33}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -25,7 +25,33 @@ Arts|Painter of the Spoliarium|Luna|Amorsolo
 Arts|Traditional dance using bamboo poles|Tinikling|Carinosa
 Nature|National bird of the Philippines|Philippine eagle|Maya
 Nature|National flower of the Philippines|Sampaguita|Gumamela
-Technology|Brain of the computer (abbreviation)|CPU|RAM`;
+Technology|Brain of the computer (abbreviation)|CPU|RAM
+History|Year the Philippines declared independence from Spain|1898|1896
+History|Woman known as Tandang Sora|Melchora Aquino|Gabriela Silang
+History|Revolutionary called the Sublime Paralytic|Mabini|Jacinto
+History|Explorer who reached the Philippines in 1521|Magellan|Legazpi
+Geography|Longest river in the Philippines|Cagayan River|Pasig River
+Geography|Province where Mayon Volcano is found|Albay|Sorsogon
+Geography|Summer capital of the Philippines|Baguio|Tagaytay
+Geography|Largest lake in the Philippines|Laguna de Bay|Taal Lake
+Geography|Capital of Japan|Tokyo|Kyoto
+Science|Chemical formula of water|H2O|CO2
+Science|Largest planet in the solar system|Jupiter|Saturn
+Science|Powerhouse of the cell|Mitochondria|Nucleus
+Science|Closest star to Earth|The Sun|Sirius
+Math|Square root of 144|12|14
+Math|Degrees in a right angle|90|180
+Math|Next prime number after 7|11|9
+Language|Filipino term for library|Silid-aklatan|Silid-aralan
+Language|Word with the same meaning|Synonym|Antonym
+Sports|Players per basketball team on the court|Five|Six
+Sports|First Filipino Olympic gold medalist|Hidilyn Diaz|Nesthy Petecio
+Arts|Writer of Florante at Laura|Balagtas|Rizal
+Arts|Composer of the Philippine national anthem|Julian Felipe|Nicanor Abelardo
+Nature|National tree of the Philippines|Narra|Molave
+Nature|Largest living fish|Whale shark|Great white shark
+Food|Main ingredient of tofu|Soybeans|Mung beans
+Technology|The last W in WWW stands for|Web|Window`;
 const LISTS={
 Animals:"ant,bear,cat,carabao,cow,dog,duck,deer,eagle,elephant,frog,fox,goat,giraffe,horse,iguana,jaguar,kangaroo,lion,lizard,monkey,mouse,owl,ox,pig,python,rabbit,rat,snake,shark,tiger,tarsier,turtle,whale,wolf,zebra",
 Fruits:"apple,atis,avocado,banana,buko,cherry,chico,coconut,durian,date,grape,guava,guyabano,jackfruit,kiwi,lanzones,lemon,lychee,mango,melon,mangosteen,orange,papaya,pineapple,pomelo,pear,rambutan,santol,strawberry,star apple,watermelon",
