@@ -42,17 +42,19 @@ async function buzz(q,o,list){
    const over=ms-plain.length*55;if(over>0)$('#time').textContent=Math.max(0,Math.ceil(7-over/1000));
    if(bots[0]&&ms>=bots[0].at)end(bots[0].p);else if(over>=7000)end(null)},50);
   $('#stage').querySelectorAll('.buzzers button').forEach(b=>{b.disabled=false;b.onclick=()=>{if(!paused)end(list[+b.dataset.i])}})})}
-async function spin(cat,l){
+async function spin(cat,l,cats=Object.keys(LISTS)){
  if(cfg.speed<900)return;
  show('<div class="slot"><div class="reel" id="r1"></div><div class="reel wide" id="r2"></div></div><p>Spinning…</p>');
- const cats=Object.keys(LISTS);let n=0;await new Promise(r=>{const t=setInterval(()=>{if(paused)return;n++;
+ let n=0;await new Promise(r=>{const t=setInterval(()=>{if(paused)return;n++;
   $('#r1').textContent=n<16?R([...'ABCDEFGHIJKLMNOPRSTW']):l.toUpperCase();$('#r2').textContent=n<28?R(cats):cat;beep(300+n%3*60);
   if(n>=28){clearInterval(t);r()}},80)});await wait()}
+let edeck=[];
 async function elimQ(p){
- const c=R(Object.keys(LISTS)),l=R(LISTS[c].split(','))[0],ans=LISTS[c].split(',').filter(x=>x[0]==l);
- await ready(p,'Your turn at the slot machine.');await spin(c,l);
- const hit=v=>ans.some(x=>norm(x)==norm(v)),ask=`<div class="slot"><div class="reel">${l.toUpperCase()}</div><div class="reel wide">${c}</div></div>`;
- const ok=hit(await type(p,ask,10,Math.random()<p.skill?R(ans):''));flash(ok);return{ok,ask,hit,ans}}
+ const usable=bank.filter(q=>/^[a-z]/i.test(q.a));if(!edeck.length)edeck=mix(usable);
+ const q=edeck.pop(),l=q.a[0],ans=q.al;
+ await ready(p,'Your turn at the slot machine.');await spin(q.c,l,[...new Set(usable.map(x=>x.c))]);
+ const hit=v=>isRight(v,q),ask=`<div class="slot"><div class="reel">${l.toUpperCase()}</div><div class="reel wide">${q.c}</div></div><div class="q"><div class="text">${q.q}</div></div>`;
+ const ok=hit(await type(p,ask,15,Math.random()<p.skill?R(ans):''));flash(ok);return{ok,ask,hit,ans}}
 async function elimination(pool){
  if(pool.length<=5)return pool;
  await announce('Elimination Round','Spin the letters');
@@ -84,10 +86,10 @@ function beep(...f){if(mute||!cfg.speed)return;try{actx||=new AudioContext();f.f
 const hall=()=>{try{return JSON.parse(localStorage.getItem('aa-hall'))||[]}catch(e){return[]}};
 function flash(ok){ok?beep(660,880):beep(220,150);if(cfg.speed){const f=$('#flash');f.className='';void f.offsetWidth;f.className=ok?'good':'poor';f.textContent=ok?'✓ TAMA':'✗ MALI'}const c=$('#stage').classList;c.remove('yes','no');void $('#stage').offsetWidth;c.add(ok?'yes':'no')}
 function track(ps){const b=$('#board'),key=ps.map(p=>p.name).join();
- if(b.dataset.k!==key){b.innerHTML=`<div class="yl">Yellow Line</div><div class="floor">`+ps.map((p,i)=>`<div class="lane" data-p="${players.indexOf(p)}"><b>${players.indexOf(p)+1}. ${esc(p.name)} <small id="i${i}"></small></b><div class="run"><span id="t${i}">${players.indexOf(p)+1}</span></div></div>`).join('')+'</div>';b.dataset.k=key}
- ps.forEach((p,i)=>{const t=$('#t'+i);t.style.bottom=p.pos/cfg.goal*82+'%';t.className=p.pos>=cfg.goal?'won':'';$('#i'+i).textContent=`${'●'.repeat(p.atras)}${'○'.repeat(cfg.charges-p.atras)} Atras, step ${p.pos}/${cfg.goal}, ₱${p.money.toLocaleString()}`})}
+ if(b.dataset.k!==key){b.innerHTML=`<div class="yl">Yellow Line</div><div class="floor">`+ps.map((p,i)=>`<div class="lane" data-p="${players.indexOf(p)}"><b>${players.indexOf(p)+1}. ${esc(p.name)} <small id="i${i}"></small></b><div class="run">${Array.from({length:cfg.goal+1},(_,k)=>`<em>${k==0?'START':k==cfg.goal?'YELLOW':k}</em>`).join('')}<span id="t${i}">${players.indexOf(p)+1}</span></div></div>`).join('')+'</div>';b.dataset.k=key}
+ ps.forEach((p,i)=>{const t=$('#t'+i);t.style.bottom=`calc(${(p.pos+.5)/(cfg.goal+1)*100}% - 15px)`;t.className=p.pos>=cfg.goal?'won':'';$('#i'+i).textContent=`${'●'.repeat(p.atras)}${'○'.repeat(cfg.charges-p.atras)} Atras, step ${p.pos}/${cfg.goal}, ₱${p.money.toLocaleString()}`})}
 async function line(ps){
- ps.forEach(p=>{p.pos=0;p.atras=cfg.charges});await announce('Atras-Abante','Race to the Yellow Line');
+ ps.forEach(p=>{p.pos=0;p.atras=cfg.charges});await announce('Atras-Abante','Race to the Yellow Line');document.body.classList.add('race');
  const done=[],need=Math.min(defender?2:3,ps.length);track(ps);
  for(let n=0;done.length<need&&n<200;n++){
   const q=question(),k=cfg.fmt=='mixed'?R([0,2,3,4]):+cfg.fmt;
@@ -112,6 +114,7 @@ async function line(ps){
    if(cfg.combo){await wait(.6);p.pos++;log(`${p.name}: Abante ako!`)}}
   if(p.pos>=cfg.goal){done.push(p);if(done.length==1)award(p,10000);log(`${p.name} reaches the Yellow Line first. Sayaw!`);beep(523,659,784,1047)}
   track(ps);await wait(.5)}
+ document.body.classList.remove('race');
  return done.concat(ps.filter(p=>!done.includes(p)).sort((a,b)=>b.pos-a.pos)).slice(0,need)}
 async function knockout(fin){
  let alive=[...fin],turn=0;await announce('Knock-Out','One survives');
@@ -158,19 +161,21 @@ async function jackpot(p){
  const out=`<div class="env"><h2>${msg}</h2><p>${esc(p.name)} takes home</p><div class="big">₱${p.money.toLocaleString()}</div></div>`;
  if(p.bot){show(out);await wait(3)}else await choose(p,out,['Continue']);
  return won}
+let used=new Set();
+function cast(){
+ const need=defender?10:11,others=players.filter(p=>p!=defender);
+ const pick=mix(others.filter(p=>!used.has(p))).slice(0,need);
+ if(pick.length<need){used=new Set();pick.push(...mix(others.filter(p=>!pick.includes(p))).slice(0,need-pick.length))}
+ pick.forEach(p=>used.add(p));return pick}
 async function playEpisode(){
  episode++;log(`— Episode ${episode} —`);
- board(rail(players));
- await announce('Pilipinas, game ka na ba?','Episode '+episode);
- let pool=players.filter(p=>p!=defender&&!p.home);
- if(pool.length<3){players.forEach(p=>p.home=false);pool=players.filter(p=>p!=defender)}
+ const d=defender,pool=cast();board(rail(d?[d,...pool]:pool));
+ await announce('Pilipinas, game ka na ba?','Episode '+episode+(d?', defending winner: '+esc(d.name):''));
  const five=await elimination(mix(pool));if(cfg.seed)five.forEach(p=>award(p,cfg.seed));
- if(defender){const d=defender;await announce('Defending winner',esc(d.name)+' answers last');board(rail([d]));
-  if((await elimQ(d)).ok)log(`${d.name} goes to the Knock-Out`);
-  else{d.home=true;defender=null;log(`${d.name} goes home with ${peso(d.money)}`);await announce(esc(d.name),'Goes home with '+peso(d.money))}}
  const top=await line(five);
  const champ=await knockout(defender?[defender,...top]:top);
- champ.wins++;if(champ==defender)champ.defenses++;champ.tries++;const won=await jackpot(champ);if(won){champ.jackpots++;champ.home=true}
+ if(d&&champ!=d){log(`${d.name} takes home ${peso(d.money)}`);await announce(esc(d.name),'Takes home '+peso(d.money))}
+ champ.wins++;if(champ==defender)champ.defenses++;champ.tries++;const won=await jackpot(champ);if(won){champ.jackpots++;beep(784,988,1175,1568)}
  if(cfg.mode!='sim')try{localStorage.setItem('aa-hall',JSON.stringify([{n:champ.name,w:won,d:new Date().toLocaleDateString()},...hall()].slice(0,30)))}catch(e){}
  defender=won?null:champ}
 async function run(){
@@ -187,7 +192,7 @@ function setup(mode){
  const bots='Aling Nena,Mang Jun,Tess,Bong,Liza,Dodong,Marites,Kiko,Joy,Ramon';
  const def={friends:'Player 1\nPlayer 2\nPlayer 3\nPlayer 4\nPlayer 5',bots:'You',sim:bots.split(',').map(n=>n+':60').join('\n')}[mode];
  let saved='';try{saved=localStorage.getItem('aa-q')||''}catch(e){}
- show(`<h2>Setup</h2><label>${mode=='sim'?'Contestants, one per line as name:skill (20–95)':mode=='bots'?'Your name':'Names, one per line (3–11)'}<textarea id="names">${def}</textarea></label>
+ show(`<h2>Setup</h2><label>${mode=='sim'?'Contestants, one per line as name:skill (20–95)':mode=='bots'?'Your name':'Names, one per line (3 or more; 11 play per episode)'}<textarea id="names">${def}</textarea></label>
  ${mode=='bots'?'<label>Bot difficulty <select id="diff"><option value=".4">Easy</option><option value=".6" selected>Normal</option><option value=".8">Hard</option><option value=".93">Expert</option></select></label>':''}
  ${mode=='sim'?'<label>Episodes <input id="eps" type="number" value="3" min="1" max="100"></label><label>Speed <select id="spd"><option value="900">Watch</option><option value="150">Fast</option><option value="0">Instant</option></select></label>':''}
  ${mode=='friends'?'<label><input id="fill" type="checkbox"> Fill empty seats with bots (10 contestants)</label>':''}
@@ -204,7 +209,7 @@ function setup(mode){
  <label>Extra questions, one per line: Category|Question|Answer|Wrong choice<textarea id="extra">${esc(saved)}</textarea></label><button id="go">Start</button><button onclick="location.reload()">Back</button>`);
  $('#go').onclick=()=>{
   const mk=(name,bot,skill)=>({name,bot,skill,money:0,wins:0,defenses:0,tries:0,jackpots:0,style:R(['Aggressive','Defensive','Balanced','Random'])});
-  let rows=$('#names').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,11);
+  let rows=$('#names').value.split('\n').map(s=>s.trim()).filter(Boolean);
   if(mode=='bots')players=[mk(rows[0]||'You',false,0),...bots.split(',').slice(0,9).map(n=>mk(n,true,+$('#diff').value))];
   else players=rows.map(r=>{const[n,s]=r.split(':');return mk(n,mode=='sim',Math.min(95,Math.max(20,+s||60))/100)});
   if($('#fill')?.checked)players.push(...bots.split(',').slice(0,Math.max(0,10-players.length)).map(n=>mk(n,true,.6)));
@@ -212,7 +217,7 @@ function setup(mode){
   const ex=$('#extra').value;try{localStorage.setItem('aa-q',ex)}catch(e){}
   bank=(QUESTIONS+'\n'+ex).split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(a=>a.length==4&&a.every(Boolean)).map(([c,q,a,w])=>({c:esc(c),q:esc(q),a:a.split('/')[0],al:a.split('/'),w}));
   cfg={mode,buzz:$('#buzz')?.checked,home:$('#homecard').checked,goal:Math.max(2,Math.min(8,+$('#goal').value||4)),charges:Math.max(0,Math.min(5,+$('#ch').value||0)),fmt:$('#nc').value,suffix:$('#suf').checked,combo:$('#combo').checked,steal:$('#steal').checked,sure:$('#sure')?.checked,seed:+$('#seed').value||0,jackpot:+$('#jp').value,bonus:+$('#bp').value,episodes:+($('#eps')?.value||1),speed:+($('#spd')?.value??900)};
-  deck=[];defender=null;
+  deck=[];edeck=[];used=new Set();defender=null;
   if(mode!='sim'&&$('#keep').checked)try{defender=players.find(p=>p.name==localStorage.getItem('aa-def'))||null}catch(e){}
   episode=0;stats={jackpots:0};run()}}
 $('#mute').onclick=()=>{mute=!mute;$('#mute').textContent=mute?'Sound off':'Sound on'};
